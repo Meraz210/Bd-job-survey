@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Bangladesh Job Survey</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="container">
+<header>
+<div class="badge">🇧🇩</div>
+<h1>Bangladesh Job Survey</h1>
+<p class="subtitle">Professional, responsive survey — data saved to server (SQLite)</p>
+</header>
+
+
+<section class="card form-card">
+<form id="surveyForm">
+<div class="grid">
+<label>Full name<input name="name" required></label>
+<label>Phone<input name="phone" placeholder="01XXXXXXXXX"></label>
+<label>Age<input name="age" type="number" min="15" max="80"></label>
+<label>Gender<select name="gender"><option>Prefer not to say</option><option>Male</option><option>Female</option><option>Other</option></select></label>
+<label>Education<select name="education"><option>Primary</option><option>Secondary/SSC</option><option>HSC</option><option>Diploma</option><option>Bachelor</option><option>Master</option></select></label>
+<label>Current status<select name="current_status"><option>Unemployed / Seeking</option><option>Employed - Full time</option><option>Employed - Part time</option><option>Freelancer</option><option>Student</option></select></label>
+<label>Preferred sector<select name="sector"><option>Software / IT</option><option>Garments / Textile</option><option>Finance / Banking</option><option>Education</option><option>Healthcare</option><option>Construction</option><option>Retail</option><option>Other</option></select></label>
+<label>Skills<input name="skills" placeholder="Comma separated"></label>
+<label>Experience (years)<input name="experience" type="number" min="0" max="60"></label>
+<label>Expected salary (BDT)<input name="salary" type="number"></label>
+<label>Location<select name="location"><option>Dhaka</option><option>Chattogram</option><option>Rajshahi</option><option>Khulna</option><option>Barishal</option><option>Sylhet</option><option>Mymensingh</option><option>Rangpur</option><option>Anywhere / Remote</option></select></label>
+<label class="full">Channels<input name="channels"></label>
+<label class="full">Comments<textarea name="comments"></textarea></label>
+</div>
+
+
+<label class="consent full"><input type="checkbox" name="consent" required> I consent to anonymized use of my data.</label>
+<div class="actions">
+<button type="button" id="exportCsv" class="ghost">Export CSV</button>
+<button type="button" id="exportJson" class="ghost">Export JSON</button>
+<button type="submit" class="primary">Submit</button>
+</div>
+</form>
+
+
+<div id="msg" class="hidden"></div>
+</section>
+
+
+<section class="card" id="responsesCard">
+<div class="toolbar">
+<input id="search" placeholder="Search name, skills, phone...">
+<select id="filterLocation"><option value="">All locations</option><option>Dhaka</option><option>Chattogram</option><option>Anywhere / Remote</option></select>
+<button id="refresh" class="ghost">Refresh</button>
+<div class="count">Total: <span id="total">0</span></div>
+</div>
+<div id="tableWrap"></div>
+</section>
+
+
+<footer class="muted">Save responses in <code>survey.db</code> (SQLite). Host server to make public.</footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
