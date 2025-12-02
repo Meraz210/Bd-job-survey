@@ -11,6 +11,8 @@
 
 	<!-- Tailwind via CDN for fast, professional styling -->
 	<script src="https://cdn.tailwindcss.com"></script>
+	<!-- Font Awesome for icons -->
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 	<link rel="stylesheet" href="./style.css">
 </head>
 <body class="bg-gradient-to-b from-sky-50 to-white min-h-screen text-slate-800">
@@ -123,8 +125,8 @@
 					</div>
 
 					<div class="flex items-center space-x-2">
-						<button id="submitBtn" type="submit" class="px-4 py-2 bg-sky-600 text-white rounded hover:bg-sky-700">Submit</button>
-						<button id="resetBtn" type="button" class="px-3 py-2 border rounded">Reset</button>
+						<button id="submitBtn" type="submit" class="px-4 py-2 bg-sky-600 text-white rounded hover:bg-sky-700"><i class="fas fa-paper-plane mr-2"></i>Submit</button>
+						<button id="resetBtn" type="button" class="px-3 py-2 border rounded"><i class="fas fa-undo mr-2"></i>Reset</button>
 						<div id="formMsg" role="status" class="text-sm text-slate-600"></div>
 					</div>
 				</form>
@@ -134,13 +136,16 @@
 			<section class="bg-white shadow rounded-lg p-6">
 				<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4">
 					<div class="flex items-center space-x-3">
-						<input id="search" placeholder="Search name, skills, phone, sector" class="rounded border-gray-200 p-2 w-64" />
+						<div class="relative">
+							<i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+							<input id="search" placeholder="Search name, skills, phone, sector" class="pl-10 rounded border-gray-200 p-2 w-64" />
+						</div>
 						<label for="filterLocation" class="sr-only">Filter by district</label>
 						<select id="filterLocation" class="rounded border-gray-200 p-2">
 							<option value="">All districts</option>
 						</select>
-						<button id="exportCsv" class="px-3 py-2 bg-emerald-500 text-white rounded">Export CSV</button>
-						<button id="exportJson" class="px-3 py-2 bg-slate-500 text-white rounded">Export JSON</button>
+						<button id="exportCsv" class="px-3 py-2 bg-emerald-500 text-white rounded"><i class="fas fa-download mr-2"></i>CSV</button>
+						<button id="exportJson" class="px-3 py-2 bg-slate-500 text-white rounded"><i class="fas fa-download mr-2"></i>JSON</button>
 					</div>
 					<div class="mt-3 sm:mt-0 text-sm text-slate-600">Total responses: <span id="total">0</span></div>
 				</div>
@@ -170,8 +175,8 @@
 				<label class="block"><span class="text-sm">Skills</span><input id="edit_skills" class="mt-1 block w-full rounded border-gray-200 shadow-sm" /></label>
 				<label class="block"><span class="text-sm">Comments</span><textarea id="edit_comments" rows="3" class="mt-1 block w-full rounded border-gray-200 shadow-sm"></textarea></label>
 				<div class="flex justify-end items-center space-x-2">
-					<button id="closeEdit" type="button" class="px-3 py-2 border rounded">Cancel</button>
-					<button id="saveEdit" type="button" class="px-4 py-2 bg-sky-600 text-white rounded">Save</button>
+					<button id="closeEdit" type="button" class="px-3 py-2 border rounded"><i class="fas fa-times mr-2"></i>Cancel</button>
+					<button id="saveEdit" type="button" class="px-4 py-2 bg-sky-600 text-white rounded"><i class="fas fa-save mr-2"></i>Save</button>
 				</div>
 			</form>
 		</div>

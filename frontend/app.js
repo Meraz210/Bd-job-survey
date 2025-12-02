@@ -44,9 +44,9 @@ function buildTableRows(data){
     const tsTd = document.createElement('td'); tsTd.textContent = new Date(r.timestamp).toLocaleString() || ''; tsTd.className = 'px-3 py-2 text-sm text-slate-500'; tr.appendChild(tsTd);
 
     const actionsTd = document.createElement('td'); actionsTd.className = 'px-3 py-2';
-    const editBtn = document.createElement('button'); editBtn.textContent = 'Edit'; editBtn.className = 'mr-2 text-sky-600';
+    const editBtn = document.createElement('button'); editBtn.innerHTML = '<i class="fas fa-edit mr-1"></i>Edit'; editBtn.className = 'mr-2 text-sky-600 hover:underline';
     editBtn.addEventListener('click', ()=> openEdit(r));
-    const delBtn = document.createElement('button'); delBtn.textContent = 'Delete'; delBtn.className = 'text-rose-600';
+    const delBtn = document.createElement('button'); delBtn.innerHTML = '<i class="fas fa-trash mr-1"></i>Delete'; delBtn.className = 'text-rose-600 hover:underline';
     delBtn.addEventListener('click', ()=> doDelete(r.id));
     actionsTd.appendChild(editBtn); actionsTd.appendChild(delBtn);
     tr.appendChild(actionsTd);
@@ -99,6 +99,12 @@ function populateLocationFilter(){
 // Form submit
 form.addEventListener('submit', async (e)=>{
   e.preventDefault();
+  const submitBtn = document.getElementById('submitBtn');
+  const originalText = submitBtn.innerHTML;
+  submitBtn.disabled = true;
+  submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Submitting...';
+  msgEl.textContent = '';
+
   const payload = {
     id: uid(), timestamp: now(),
     name: document.getElementById('name').value.trim(),
@@ -119,17 +125,22 @@ form.addEventListener('submit', async (e)=>{
 
   // simple client validation
   if(!payload.name || !payload.phone || !payload.consent){
-    msgEl.textContent = 'Please enter name, phone and give consent.'; return;
+    msgEl.textContent = 'Please enter name, phone and give consent.';
+    submitBtn.disabled = false;
+    submitBtn.innerHTML = originalText;
+    return;
   }
 
   try{
     const res = await fetch(apiBase + '/responses', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload)});
-    if(!res.ok){ const err = await res.json().catch(()=>({})); msgEl.textContent = err.errors ? err.errors.join(', ') : 'Failed to submit'; return }
+    if(!res.ok){ const err = await res.json().catch(()=>({})); msgEl.textContent = err.errors ? err.errors.join(', ') : 'Failed to submit'; submitBtn.disabled = false; submitBtn.innerHTML = originalText; return }
     const data = await res.json();
     msgEl.textContent = 'Saved';
     form.reset();
     await loadAndRender();
   } catch(err){ console.error(err); msgEl.textContent = 'Network error'; }
+  submitBtn.disabled = false;
+  submitBtn.innerHTML = originalText;
 });
 
 // Reset button
@@ -185,33 +196,27 @@ function openEdit(r){
 
 document.getElementById('closeEdit').addEventListener('click', ()=>{ editModal.classList.add('hidden'); editModal.classList.remove('flex'); });
 
-// Save edit: delete existing entry then re-insert updated (server uses id primary key)
+// Save edit: update existing entry using PATCH
 async function saveEdit(){
   const id = document.getElementById('edit_id').value;
   if(!id) return;
   const updated = {
-    id,
-    timestamp: now(),
     name: document.getElementById('edit_name').value.trim(),
     phone: document.getElementById('edit_phone').value.trim(),
     sector: document.getElementById('edit_sector').value.trim(),
     location: document.getElementById('edit_location').value.trim(),
     skills: document.getElementById('edit_skills').value.trim(),
-    comments: document.getElementById('edit_comments').value.trim(),
-    consent: true
+    comments: document.getElementById('edit_comments').value.trim()
   };
 
   if(!updated.name || !updated.phone){ alert('Name and phone required'); return; }
 
   try{
-    // remove existing entry (DELETE may require ADMIN_API_KEY if set in server env)
-    await fetch(apiBase + '/responses/' + encodeURIComponent(id), {method:'DELETE'}).catch(()=>null);
-    // insert updated
-    const res = await fetch(apiBase + '/responses', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(updated)});
+    const res = await fetch(apiBase + '/responses/' + encodeURIComponent(id), {method:'PATCH', headers:{'Content-Type':'application/json'}, body: JSON.stringify(updated)});
     if(!res.ok) throw new Error('Save failed');
     editModal.classList.add('hidden'); editModal.classList.remove('flex');
     await loadAndRender();
-  } catch(err){ console.error(err); alert('Failed to save edit — check server logs and ADMIN_API_KEY setting'); }
+  } catch(err){ console.error(err); alert('Failed to save edit — check server logs'); }
 }
 
 document.getElementById('saveEdit').addEventListener('click', saveEdit);
